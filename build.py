@@ -23,6 +23,8 @@ LINE_URL = "https://lin.ee/vPcjVOe"  # LINE公式アカウントの友だち追�
 SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")
 # Google Search Console の所有者確認用（HTMLタグの content の値）。GitHubの Variables で設定する
 GSC_VERIFY = os.environ.get("GOOGLE_SITE_VERIFICATION", "").strip()
+# Googleアナリティクス（GA4）の測定ID（G-から始まる）。GitHubの Variables の GA_MEASUREMENT_ID で設定する
+GA_ID = os.environ.get("GA_MEASUREMENT_ID", "").strip()
 JST = timezone(timedelta(hours=9))
 
 PURPOSE_SLUGS = {
@@ -118,12 +120,12 @@ def page(title, body, desc, depth=0, canonical=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
-<link rel="stylesheet" href="{up}style.css">
+<link rel="stylesheet" href="{up}style.css">{ga_tag()}
 </head>
 <body>
 <header class="site-header">
   <a class="logo" href="{up}index.html">{escape(SITE_NAME)}<span class="tagline">{escape(SITE_TAGLINE)}</span></a>
-  <a class="cta" href="{LINE_URL}" target="_blank" rel="noopener">LINEで受け取る</a>
+  <a class="cta" href="{LINE_URL}" target="_blank" rel="noopener" data-line="header">LINEで受け取る</a>
 </header>
 <main>
 {body}
@@ -131,8 +133,16 @@ def page(title, body, desc, depth=0, canonical=""):
 <footer class="site-footer">
   <p>情報の出典：<a href="https://www.jgrants-portal.go.jp/" rel="noopener">jGrants（デジタル庁）</a>。要約はAIで作成しています。
   申請できるかどうか・最新の条件は、必ず公式の募集要項で確認してください。当サイトは情報提供のみを行い、申請の代行は行いません。</p>
+  {'<p>当サイトはアクセス状況を把握するため Googleアナリティクス（Cookieを使用）を利用しています。個人を特定する情報は集めていません。</p>' if GA_ID else ''}
   <p>© {datetime.now(JST).year} {escape(SITE_NAME)}</p>
 </footer>
+<a class="line-sticky" href="{LINE_URL}" target="_blank" rel="noopener" data-line="sticky">
+  <span>締切前の補助金をLINEでお知らせ（無料）</span><b>友だち追加</b></a>
+<script>
+document.querySelectorAll('a[data-line]').forEach(a => a.addEventListener('click', () => {{
+  if (window.gtag) gtag('event', 'line_click', {{ position: a.dataset.line }});
+}}));
+</script>
 </body>
 </html>
 """
@@ -155,12 +165,40 @@ def card(r, today, up=""):
 </article>"""
 
 
+def ga_tag():
+    if not GA_ID:
+        return ""
+    gid = escape(GA_ID)
+    return f"""
+<script async src="https://www.googletagmanager.com/gtag/js?id={gid}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{gid}');</script>"""
+
+
 def line_box():
     return f"""<section class="line-box" id="line">
-  <h2>新しい補助金の情報を、LINEでお届けします（無料）</h2>
-  <p>締切が近い補助金や、飲食店に役立つ新着の補助金をお知らせします。友だち追加は無料で、いつでも解除できます。</p>
-  <p><a class="line-button" href="{LINE_URL}" target="_blank" rel="noopener">LINEで友だち追加する</a></p>
+  <h2>補助金の「見逃し」を、LINEで防ぎませんか？（無料）</h2>
+  <ul class="line-merits">
+    <li>毎週月曜の朝に、飲食店向けの<b>新着の補助金だけ</b>をお届け</li>
+    <li>締切まで2週間を切った制度には<b>⏰マーク</b>でお知らせ</li>
+    <li>新着がない週は送りません。解除もいつでもできます</li>
+  </ul>
+  <p><a class="line-button" href="{LINE_URL}" target="_blank" rel="noopener" data-line="box">LINEで友だち追加する</a></p>
 </section>"""
+
+
+def line_inline(pos):
+    """カード一覧の途中に入れる、小さめのLINE案内"""
+    return f"""<aside class="line-inline">
+  <p><b>新着と締切を、毎週LINEでお知らせ</b>（無料・いつでも解除OK）</p>
+  <a class="line-button" href="{LINE_URL}" target="_blank" rel="noopener" data-line="{pos}">友だち追加</a>
+</aside>"""
+
+
+def with_line(cards, pos, after=6):
+    """カードの並び（HTMLのリスト）の after 件目のうしろに LINE 案内を挟む"""
+    if len(cards) <= after:
+        return "".join(cards)
+    return "".join(cards[:after]) + line_inline(pos) + "".join(cards[after:])
 
 
 def li(items):
@@ -194,6 +232,7 @@ def detail_page(r, today):
     <div><dt>対象地域</dt><dd>{escape(r['area'])}</dd></div>
     <div><dt>従業員数</dt><dd>{escape(r['employees'] or '募集要項で確認')}</dd></div>
   </dl>
+  {line_inline("detail")}
   {''.join(sections)}
   {ai_note}
   <p><a class="button" href="{escape(r['url'])}" rel="noopener">公式ページ（jGrants）で詳しく見る</a></p>
@@ -278,7 +317,7 @@ def ward_page(w, main_items, today, updated):
     if closed_p:
         closed = f"""<details class="low"><summary>受付終了（次回の募集の参考に）{len(closed_p)}件</summary>
 <div class="cards">{''.join(ward_card(x) for x in closed_p)}</div></details>"""
-    own = "".join(ward_card(x) for x in open_p) or "<p>現在、確認できる区独自の制度はありません。</p>"
+    own = with_line([ward_card(x) for x in open_p], "ward", after=4) or "<p>現在、確認できる区独自の制度はありません。</p>"
     srcs = "".join(f'<li><a href="{escape(u)}" rel="noopener">{escape(u)}</a></li>' for u in w["sources"])
     note = "区独自の制度の要約はAIで作成しています。" if any(x["ai"] for x in w["programs"]) else ""
     body = f"""<nav class="crumb"><a href="../index.html">一覧</a> › {escape(w['name'])}</nav>
@@ -288,7 +327,7 @@ def ward_page(w, main_items, today, updated):
 <div class="cards">{own}</div>
 {closed}
 <h2 class="section-title">国・東京都の制度（{escape(w['name'])}の事業者も使えます）</h2>
-<div class="cards">{''.join(card(r, today, up="../") for r in main_items)}</div>
+<div class="cards">{with_line([card(r, today, up="../") for r in main_items], "ward")}</div>
 <section class="sources"><h2>{escape(w['name'])}の情報元</h2><ul>{srcs}</ul>
 <p class="note">{note}最新の受付状況・条件は、必ず各公式ページで確認してください。</p></section>
 {line_box()}"""
@@ -335,7 +374,7 @@ def main():
 </section>
 {ward_nav}
 <div class="filters" role="group" aria-label="目的で絞り込む">{filters}</div>
-<div class="cards" id="list">{''.join(card(r, today) for r in main_items)}</div>
+<div class="cards" id="list">{with_line([card(r, today) for r in main_items], "list")}</div>
 {low}
 {line_box()}
 <script>
@@ -360,7 +399,7 @@ document.querySelectorAll('.filter').forEach(b => b.addEventListener('click', ()
     for purpose, slug in PURPOSE_SLUGS.items():
         rs = [r for r in main_items if purpose in r["purposes"]]
         rs.sort(key=lambda r: (FIT_RANK.get(r["restaurant_fit"], 2), r.get("end") or "9999"))
-        lst = "".join(card(r, today, up="../") for r in rs) or "<p>現在、募集中のものはありません。</p>"
+        lst = with_line([card(r, today, up="../") for r in rs], "purpose") or "<p>現在、募集中のものはありません。</p>"
         body = f"""<nav class="crumb"><a href="../index.html">一覧</a> › {escape(purpose)}</nav>
 <section class="hero"><h1><span>{escape(purpose)}に使える</span><span>補助金・助成金</span></h1>
 <p>東京都の飲食店向け／募集中 {len(rs)}件（{escape(src['updated_at'])}更新）</p></section>

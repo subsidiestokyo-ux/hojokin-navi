@@ -46,6 +46,7 @@ jobs:
         env:
           SITE_URL: ${{ vars.SITE_URL }}
           GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
 
       - name: 集めたデータを保存（次回の差分判定に使う）
         run: |

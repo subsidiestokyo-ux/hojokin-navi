@@ -193,6 +193,33 @@ summary { cursor: pointer; font-weight: 800; color: var(--blue); }
 }
 .line-button:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--text); }
 .soon { color: var(--muted); font-size: 14px; margin-top: 6px !important; }
+.line-merits {
+  list-style: none; padding: 0; margin: 4px auto 0; max-width: 30em; text-align: left; display: grid; gap: 4px;
+}
+.line-merits li::before { content: "✓ "; color: var(--line-green); font-weight: 800; }
+.line-merits b { color: var(--blue); }
+/* カード一覧の途中に入る小さめのLINE案内（横幅いっぱい） */
+.line-inline {
+  grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  gap: 6px 18px; padding: 14px 18px; margin: 6px 0; border-radius: var(--radius);
+  background: var(--surface); border: 2px dashed var(--line-green); text-align: center;
+}
+.line-inline p { margin: 0; }
+.line-inline .line-button { margin-top: 0; padding: 8px 22px; }
+.detail .line-inline { margin: 18px 0; }
+/* スマホ画面の下に固定されるLINEボタン */
+.line-sticky { display: none; }
+@media (max-width: 720px) {
+  .line-sticky {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 50;
+    padding: 10px 12px 10px 16px; border-radius: 999px; text-decoration: none;
+    background: var(--line-green); color: #fff; font-size: 13px; font-weight: 800; line-height: 1.4;
+    border: 2px solid var(--text); box-shadow: 3px 3px 0 var(--text);
+  }
+  .line-sticky b { background: #fff; color: var(--line-green); padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
+  .site-footer { padding-bottom: 96px; }
+}
 
 /* ---------- 情報元・フッター ---------- */
 .sources { margin-top: 36px; font-size: 14px; }
