@@ -7,6 +7,7 @@
   site/p/<slug>.html     … 目的別ページ（例：設備・機器に使える補助金）
   site/w/<slug>.html     … 区ごとのページ
   site/k/<slug>-<id>.html … 区独自の制度1件ごとの解説ページ
+  site/a/<slug>.html     … 解説記事（articles.json と articles/<slug>.html から作る）
   site/sitemap.xml       … 環境変数 SITE_URL があるときだけ
 """
 import hashlib
@@ -422,6 +423,25 @@ def ward_program_page(w, x, updated):
                 crumbs=[(w["name"], f"/w/{w['slug']}.html"), (x["name"], f"/k/{x['page']}.html")])
 
 
+def load_articles():
+    f = ROOT / "articles.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+
+
+def article_page(a):
+    """解説記事。本文は articles/<slug>.html（HTMLの断片）を手で書く"""
+    body_html = (ROOT / "articles" / f"{a['slug']}.html").read_text(encoding="utf-8")
+    body = f"""<nav class="crumb"><a href="../index.html">一覧</a> › 記事</nav>
+<article class="detail article">
+  <p class="note">公開 {escape(a['date'])}／最終確認 {escape(a['updated'])}</p>
+  <h1>{escape(a['h1'])}</h1>
+  {body_html}
+</article>
+{line_box()}"""
+    return page(f"{a['title']}｜{SITE_NAME}", body, a["desc"], depth=1, canonical=f"/a/{a['slug']}.html",
+                crumbs=[(a["h1"], f"/a/{a['slug']}.html")])
+
+
 def main():
     src = json.loads((DATA / "subsidies.json").read_text(encoding="utf-8"))
     today = datetime.now(JST).date()
@@ -436,6 +456,14 @@ def main():
     (SITE / "p").mkdir()
     (SITE / "w").mkdir()
     (SITE / "k").mkdir()
+    (SITE / "a").mkdir()
+    articles = load_articles()
+    for a in articles:
+        (SITE / "a" / f"{a['slug']}.html").write_text(article_page(a), encoding="utf-8")
+    art_nav = ""
+    if articles:
+        art_nav = '<section class="articles"><h2 class="section-title">お役立ち記事</h2><ul>' + "".join(
+            f'<li><a href="a/{escape(a["slug"])}.html">{escape(a["h1"])}</a></li>' for a in articles) + "</ul></section>"
     shutil.copy(ROOT / "style.css", SITE / "style.css")
     shutil.copy(ROOT / "brand" / "og_image.png", SITE / "og.png")
     wards = load_wards()
@@ -464,6 +492,7 @@ def main():
   <span class="updated">最終更新：{escape(src['updated_at'])}／掲載 {len(main_items)}件</span></p>
 </section>
 {ward_nav}
+{art_nav}
 <div class="filters" role="group" aria-label="目的で絞り込む">{filters}</div>
 <div class="cards" id="list">{with_line([card(r, today) for r in main_items], "list")}</div>
 {low}
@@ -502,7 +531,8 @@ document.querySelectorAll('.filter').forEach(b => b.addEventListener('click', ()
             canonical=f"/p/{slug}.html", crumbs=[(purpose, f"/p/{slug}.html")]), encoding="utf-8")
 
     if SITE_URL:
-        urls = ["/index.html"] + [f"/p/{s}.html" for s in PURPOSE_SLUGS.values()] + \
+        urls = ["/index.html"] + [f"/a/{a['slug']}.html" for a in articles] + \
+               [f"/p/{s}.html" for s in PURPOSE_SLUGS.values()] + \
                [f"/w/{w['slug']}.html" for w in wards] + \
                [f"/k/{x['page']}.html" for w in wards for x in w["programs"] if x.get("page")] + \
                [f"/s/{r['id']}.html" for r in items]

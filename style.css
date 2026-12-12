@@ -237,3 +237,20 @@ summary { cursor: pointer; font-weight: 800; color: var(--blue); }
   .logo { font-size: 17px; }
   .wards, .filters { justify-content: flex-start; }
 }
+
+/* ---- 解説記事 ---- */
+.articles { margin: 18px 0 6px; }
+.articles ul { margin: 0; padding-left: 1.2em; }
+.articles li { margin: 6px 0; font-weight: 700; }
+.article h3 { font-size: 16px; margin: 22px 0 8px; color: var(--blue); }
+.article .summary { background: var(--blue-soft); border-radius: 14px; padding: 14px 18px; margin: 16px 0; }
+.article .summary b { color: var(--blue); }
+.article .summary ul { margin: 6px 0 0; padding-left: 1.2em; }
+.article .tbl { overflow-x: auto; margin: 12px 0; }
+.article table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 460px; }
+.article th, .article td { border: 2px solid var(--blue-soft); padding: 8px 10px; text-align: left; vertical-align: top; }
+.article th { background: var(--blue-soft); color: var(--blue); font-weight: 800; }
+.article .check li { list-style: none; margin-left: -1.2em; }
+.article .check li::before { content: "☐ "; color: var(--blue); font-weight: 800; }
+.article .sources { font-size: 13px; word-break: break-all; }
+.article td:first-child { min-width: 6.5em; font-weight: 700; }
