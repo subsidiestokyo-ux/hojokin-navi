@@ -5,8 +5,11 @@
   site/index.html        … 締切が近い順の一覧（目的で絞り込み可）
   site/s/<id>.html       … 補助金1件ごとの解説ページ
   site/p/<slug>.html     … 目的別ページ（例：設備・機器に使える補助金）
+  site/w/<slug>.html     … 区ごとのページ
+  site/k/<slug>-<id>.html … 区独自の制度1件ごとの解説ページ
   site/sitemap.xml       … 環境変数 SITE_URL があるときだけ
 """
+import hashlib
 import json
 import os
 import shutil
@@ -104,9 +107,33 @@ def merge(rec):
 
 # ---------------- HTML部品 ----------------
 
-def page(title, body, desc, depth=0, canonical=""):
+def ld_json(obj):
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+
+def page(title, body, desc, depth=0, canonical="", crumbs=None):
+    """crumbs: [(名前, "/w/xx.html"), ...] … トップより下の階層。Googleにパンくずを伝える"""
     up = "../" * depth
-    canon = f'<link rel="canonical" href="{escape(SITE_URL + canonical)}">' if SITE_URL else ""
+    canon = ""
+    if SITE_URL:
+        url = SITE_URL + canonical
+        canon = f'''<link rel="canonical" href="{escape(url)}">
+<meta property="og:type" content="{'website' if depth == 0 else 'article'}">
+<meta property="og:site_name" content="{escape(SITE_NAME)}">
+<meta property="og:title" content="{escape(title)}">
+<meta property="og:description" content="{escape(desc)}">
+<meta property="og:url" content="{escape(url)}">
+<meta property="og:image" content="{escape(SITE_URL)}/og.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">'''
+        if depth == 0:
+            canon += "\n" + ld_json({"@context": "https://schema.org", "@type": "WebSite",
+                                     "name": SITE_NAME, "url": SITE_URL + "/"})
+        if crumbs:
+            chain = [(SITE_NAME, "/index.html")] + crumbs
+            canon += "\n" + ld_json({"@context": "https://schema.org", "@type": "BreadcrumbList",
+                                     "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n,
+                                                          "item": SITE_URL + u} for i, (n, u) in enumerate(chain)]})
     if GSC_VERIFY and depth == 0:
         canon += f'\n<meta name="google-site-verification" content="{escape(GSC_VERIFY)}">'
     return f"""<!doctype html>
@@ -246,7 +273,8 @@ def detail_page(r, today):
 </article>
 {line_box()}"""
     desc = f"{r['headline']}｜{r['amount']}｜締切 {fmt_date(r['end'])}"
-    return page(f"{r['title']}｜{SITE_NAME}", body, desc, depth=1, canonical=f"/s/{r['id']}.html")
+    return page(f"{r['title']}｜{SITE_NAME}", body, desc, depth=1, canonical=f"/s/{r['id']}.html",
+                crumbs=[(r["title"], f"/s/{r['id']}.html")])
 
 
 # ---------------- 区ごとのページ ----------------
@@ -283,13 +311,16 @@ def load_wards():
                     "headline": "1つのページに複数の制度が載っています。公式ページで確認してください。",
                     "amount": "", "status": "要確認", "deadline": "", "restaurant_fit": "不明", "purposes": [],
                 })
+        for x in programs:  # AI要約がある制度には解説ページを作る（URLと名前から決まるので毎日同じ）
+            if x["ai"]:
+                x["page"] = f"{w['slug']}-" + hashlib.sha1((x["url"] + "|" + x["name"]).encode()).hexdigest()[:8]
         programs.sort(key=lambda x: FIT_RANK.get(x["restaurant_fit"], 2))
         w["programs"] = programs
         wards.append(w)
     return wards
 
 
-def ward_card(x):
+def ward_card(x, up="../"):
     st = x["status"]
     cls = "badge" if st in ("受付中", "通年・随時") else "badge muted"
     fit = f'<span class="fit fit-{FIT_RANK.get(x["restaurant_fit"], 2)}">飲食店との相性：{escape(x["restaurant_fit"])}</span>' \
@@ -301,9 +332,11 @@ def ward_card(x):
         facts += f"<div><dt>締切</dt><dd>{escape(x['deadline'])}</dd></div>"
     chips = "".join(f'<span class="chip">{escape(p)}</span>' for p in x["purposes"])
     head = f'<p class="headline">{escape(x["headline"])}</p>' if x["headline"] else ""
+    link = f'<a href="{up}k/{x["page"]}.html">{escape(x["name"])}</a>' if x.get("page") \
+        else f'<a href="{escape(x["url"])}" rel="noopener">{escape(x["name"])}</a>'
     return f"""<article class="card">
   <div class="card-top"><span class="{cls}">{escape(st)}</span>{fit}</div>
-  <h3><a href="{escape(x['url'])}" rel="noopener">{escape(x['name'])}</a></h3>
+  <h3>{link}</h3>
   {head}
   <dl class="facts">{facts}</dl>
   <div class="chips">{chips}</div>
@@ -331,10 +364,62 @@ def ward_page(w, main_items, today, updated):
 <section class="sources"><h2>{escape(w['name'])}の情報元</h2><ul>{srcs}</ul>
 <p class="note">{note}最新の受付状況・条件は、必ず各公式ページで確認してください。</p></section>
 {line_box()}"""
+    names = "、".join(x["name"] for x in open_p if x["ai"])[:70]
+    desc = f"{w['name']}の飲食店が使える補助金・助成金。区独自の制度 {len(open_p)}件" + \
+        (f"（{names} など）" if names else "") + f"と、国・東京都の募集中の制度 {len(main_items)}件をまとめています。"
     return page(
-        f"{w['name']}の飲食店が使える補助金・助成金（{today:%Y年%-m月}）｜{SITE_NAME}", body,
-        f"{w['name']}の飲食店が使える補助金・助成金。区独自の制度と、国・東京都の募集中の制度をまとめています。",
-        depth=1, canonical=f"/w/{w['slug']}.html")
+        f"{w['name']}の飲食店が使える補助金・助成金（{today:%Y年%-m月}）｜{SITE_NAME}", body, desc,
+        depth=1, canonical=f"/w/{w['slug']}.html", crumbs=[(w["name"], f"/w/{w['slug']}.html")])
+
+
+def ward_program_page(w, x, updated):
+    """区独自の制度1件の解説ページ（site/k/）"""
+    st = x["status"]
+    cls = "badge" if st in ("受付中", "通年・随時") else "badge muted"
+    sections = []
+    if x.get("uses"):
+        sections.append(f"<h2>何に使える？</h2>{li(x['uses'])}")
+    if x.get("restaurant_examples"):
+        sections.append(f"<h2>飲食店ならこう使える</h2>{li(x['restaurant_examples'])}")
+    if x.get("cautions"):
+        sections.append(f"<h2>申請前に確認したいこと</h2>{li(x['cautions'])}")
+    closed_note = f'<p class="note">現在は受付を終了しています。毎年度募集される制度もあるので、次回の参考にしてください。</p>' \
+        if st == "受付終了" else ""
+    chips = "".join(f'<span class="chip">{escape(p)}</span>' for p in x.get("purposes", []))
+    others = [o for o in w["programs"] if o is not x and o["status"] != "受付終了" and o.get("page")][:6]
+    other_html = ""
+    if others:
+        other_html = f"<h2>{escape(w['name'])}のほかの制度</h2><div class=\"cards\">" + \
+            "".join(ward_card(o) for o in others) + "</div>"
+    body = f"""<nav class="crumb"><a href="../index.html">一覧</a> › <a href="../w/{escape(w['slug'])}.html">{escape(w['name'])}</a> › {escape(x['name'][:30])}</nav>
+<article class="detail">
+  <div class="card-top"><span class="{cls}">{escape(st)}</span></div>
+  <h1>{escape(x['name'])}</h1>
+  <p class="lead">{escape(x['headline'])}</p>
+  <div class="chips">{chips}</div>
+  <dl class="table">
+    <div><dt>いくら</dt><dd>{escape(x.get('amount') or '募集要項で確認')}</dd></div>
+    <div><dt>誰が使える</dt><dd>{escape(x.get('who') or '募集要項で確認')}</dd></div>
+    <div><dt>受付状況</dt><dd>{escape(st)}</dd></div>
+    <div><dt>締切</dt><dd>{escape(x.get('deadline') or '募集要項で確認')}</dd></div>
+    <div><dt>実施</dt><dd>{escape(w['name'])}</dd></div>
+  </dl>
+  {closed_note}
+  {line_inline("ward_detail")}
+  {''.join(sections)}
+  <p class="note">この要約はAIで作成しています（{escape(updated)}時点）。正確な内容は{escape(w['name'])}の公式ページで確認してください。</p>
+  <p><a class="button" href="{escape(x['url'])}" rel="noopener">{escape(w['name'])}の公式ページで詳しく見る</a></p>
+</article>
+{other_html}
+<p><a href="../w/{escape(w['slug'])}.html">› {escape(w['name'])}の飲食店が使える補助金・助成金をすべて見る</a></p>
+{line_box()}"""
+    desc = f"{w['name']}の「{x['name']}」を飲食店向けにわかりやすく解説。{x['headline']}（{st}）"
+    if len(desc) > 120:
+        desc = desc[:119] + "…"
+    ward_tag = "" if w["name"] in x["name"] else f"（{w['name']}）"
+    return page(f"{x['name']}{ward_tag}｜飲食店向けにわかりやすく｜{SITE_NAME}", body, desc, depth=1,
+                canonical=f"/k/{x['page']}.html",
+                crumbs=[(w["name"], f"/w/{w['slug']}.html"), (x["name"], f"/k/{x['page']}.html")])
 
 
 def main():
@@ -350,11 +435,17 @@ def main():
     (SITE / "s").mkdir(parents=True)
     (SITE / "p").mkdir()
     (SITE / "w").mkdir()
+    (SITE / "k").mkdir()
     shutil.copy(ROOT / "style.css", SITE / "style.css")
+    shutil.copy(ROOT / "brand" / "og_image.png", SITE / "og.png")
     wards = load_wards()
     for w in wards:
         (SITE / "w" / f"{w['slug']}.html").write_text(
             ward_page(w, main_items, today, src["updated_at"]), encoding="utf-8")
+        for x in w["programs"]:
+            if x.get("page"):
+                (SITE / "k" / f"{x['page']}.html").write_text(
+                    ward_program_page(w, x, src["updated_at"]), encoding="utf-8")
     ward_nav = ""
     if wards:
         ward_nav = '<nav class="wards" aria-label="区で探す"><span>区で探す：</span>' + "".join(
@@ -408,11 +499,12 @@ document.querySelectorAll('.filter').forEach(b => b.addEventListener('click', ()
         (SITE / "p" / f"{slug}.html").write_text(page(
             f"【東京都の飲食店向け】{purpose}に使える補助金・助成金（{today:%Y年%-m月}）｜{SITE_NAME}", body,
             f"東京都の飲食店が{purpose}に使える、募集中の補助金・助成金の一覧です。", depth=1,
-            canonical=f"/p/{slug}.html"), encoding="utf-8")
+            canonical=f"/p/{slug}.html", crumbs=[(purpose, f"/p/{slug}.html")]), encoding="utf-8")
 
     if SITE_URL:
         urls = ["/index.html"] + [f"/p/{s}.html" for s in PURPOSE_SLUGS.values()] + \
                [f"/w/{w['slug']}.html" for w in wards] + \
+               [f"/k/{x['page']}.html" for w in wards for x in w["programs"] if x.get("page")] + \
                [f"/s/{r['id']}.html" for r in items]
         xml = "".join(f"<url><loc>{escape(SITE_URL + u)}</loc></url>" for u in urls)
         (SITE / "sitemap.xml").write_text(
