@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "data" / "subsidies.json"
 OUT_DIR = ROOT / "data" / "summaries"
-MODEL = "claude-opus-5-5"
+MODEL = "claude-sonnet-5-5"  # 2026-12-12 費用を半分にするため Opus→Sonnet に変更
 MAX_PER_RUN = 40  # 1回の実行で要約する上限（費用の上限の目安）
 
 PURPOSES = [
