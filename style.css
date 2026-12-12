@@ -261,3 +261,16 @@ summary { cursor: pointer; font-weight: 800; color: var(--blue); }
 .article .check li::before { content: "☐ "; color: var(--blue); font-weight: 800; }
 .article .sources { font-size: 13px; word-break: break-all; }
 .article td:first-child { min-width: 6.5em; font-weight: 700; }
+
+/* ---- 見出しのまわりの飾り（水玉とキラキラ）。文字の後ろには置かない ---- */
+.hero { position: relative; }
+.hero::before, .hero::after {
+  content: ""; position: absolute; top: 14px; width: 130px; height: 100px;
+  background: no-repeat center / contain; pointer-events: none;
+}
+.hero::before { left: 0; background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 100'><circle cx='6' cy='6' r='3' fill='%23a9b0ff'/><circle cx='6' cy='22' r='3' fill='%23a9b0ff'/><circle cx='6' cy='38' r='3' fill='%23a9b0ff'/><circle cx='22' cy='6' r='3' fill='%23a9b0ff'/><circle cx='22' cy='22' r='3' fill='%23a9b0ff'/><circle cx='22' cy='38' r='3' fill='%23a9b0ff'/><circle cx='38' cy='6' r='3' fill='%23a9b0ff'/><circle cx='38' cy='22' r='3' fill='%23a9b0ff'/><circle cx='38' cy='38' r='3' fill='%23a9b0ff'/><circle cx='54' cy='6' r='3' fill='%23a9b0ff'/><circle cx='54' cy='22' r='3' fill='%23a9b0ff'/><circle cx='54' cy='38' r='3' fill='%23a9b0ff'/><path transform='translate%2870 38%29 scale%281.6666666666666667%29' fill='%233542d4' d='M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4Z'/><path transform='translate%2810 66%29 scale%280.75%29' fill='%23a9b0ff' d='M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4Z'/></svg>"); }
+.hero::after { right: 0; background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 100'><path transform='translate%288 4%29 scale%280.9166666666666666%29' fill='%23a9b0ff' d='M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4Z'/><path transform='translate%2838 24%29 scale%281.9166666666666667%29' fill='%233542d4' d='M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4Z'/><circle cx='78' cy='58' r='3' fill='%23a9b0ff'/><circle cx='78' cy='74' r='3' fill='%23a9b0ff'/><circle cx='78' cy='90' r='3' fill='%23a9b0ff'/><circle cx='94' cy='58' r='3' fill='%23a9b0ff'/><circle cx='94' cy='74' r='3' fill='%23a9b0ff'/><circle cx='94' cy='90' r='3' fill='%23a9b0ff'/><circle cx='110' cy='58' r='3' fill='%23a9b0ff'/><circle cx='110' cy='74' r='3' fill='%23a9b0ff'/><circle cx='110' cy='90' r='3' fill='%23a9b0ff'/><circle cx='126' cy='58' r='3' fill='%23a9b0ff'/><circle cx='126' cy='74' r='3' fill='%23a9b0ff'/><circle cx='126' cy='90' r='3' fill='%23a9b0ff'/></svg>"); }
+@media (max-width: 760px) {
+  .hero { padding-top: 62px; }
+  .hero::before, .hero::after { top: 8px; width: 68px; height: 52px; }
+}
