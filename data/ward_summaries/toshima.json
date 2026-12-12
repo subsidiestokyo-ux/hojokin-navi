@@ -1,26 +1,30 @@
 {
  "items": {
   "https://www.city.toshima.lg.jp/584/bijisapo/2608051301.html": {
-   "src_hash": "4f57177188b3d569",
+   "src_hash": "0039f05bf183f993",
    "summary": {
     "name": "としま若年起業家賃料支援補助金",
-    "headline": "若手起業家の事務所・店舗の家賃を半額補助（月5万円まで）",
-    "who": "豊島区内に独立した事務所・店舗を開設する若年起業家（特定創業支援等事業の証明が必要）",
-    "amount": "家賃の2分の1（月額上限5万円、令和8年12月〜令和9年12月）",
+    "headline": "39歳以下の起業家の店舗・事務所の家賃を半額補助（月5万円まで）",
+    "who": "令和9年3月31日時点で39歳以下、創業前または創業5年以内で、区内に独立した店舗・事務所を開く方",
+    "amount": "家賃の2分の1（月額上限5万円、最大12か月分）",
+    "uses": [
+     "店舗・事務所の家賃"
+    ],
     "restaurant_examples": [
-     "区内で開業した飲食店の家賃の一部"
+     "若手店主が開く飲食店の家賃負担を軽くする"
     ],
     "cautions": [
-     "令和8年度の募集は10月30日で締切"
+     "令和8年度の募集は10月30日で締め切り",
+     "特定創業支援等事業の証明書などが必要",
+     "採択は最大5件"
     ],
     "status": "受付終了",
-    "deadline": "令和8年度は締切済み（10月30日）",
+    "deadline": "令和8年10月1日〜10月30日（終了）",
     "restaurant_fit": "高い",
+    "is_business_subsidy": true,
     "purposes": [
      "開業・事業承継"
     ],
-    "uses": [],
-    "is_business_subsidy": true,
     "model": "claude-session"
    }
   },
@@ -61,6 +65,267 @@
     "deadline": "要確認",
     "who": "募集要項で確認が必要",
     "amount": "募集要項で確認が必要",
+    "model": "claude-session"
+   }
+  },
+  "https://www.city.toshima.lg.jp/584/machizukuri/sangyo/kigyo/2602241505.html": {
+   "src_hash": "0536853c1f81277f",
+   "summary": {
+    "name": "としま賃上げ促進支援金",
+    "headline": "従業員の賃金を3％以上上げると1人5万円（最大50万円）",
+    "who": "区内に本店登記のある中小企業、区内に主たる事業所がある個人事業主",
+    "amount": "従業員1人あたり5万円（1社あたり最大50万円）",
+    "uses": [
+     "従業員の賃上げ"
+    ],
+    "restaurant_examples": [
+     "アルバイト・パートの時給を3％以上上げる",
+     "正社員の基本給を上げる"
+    ],
+    "cautions": [
+     "対象は週20時間以上・雇用保険加入で、令和7年11月21日以前から雇っている従業員",
+     "賃上げ対象期間（令和8年1月1日〜12月31日）中に、前月比3％以上上げた賃金を支給していること",
+     "賞与・手当の増額は対象外",
+     "予算上限に達すると受付期間内でも終了する場合がある"
+    ],
+    "status": "受付中",
+    "deadline": "令和8年4月20日〜令和9年1月31日",
+    "restaurant_fit": "高い",
+    "is_business_subsidy": true,
+    "purposes": [
+     "働き方・賃上げ",
+     "人材・採用・育成"
+    ],
+    "model": "claude-session"
+   }
+  },
+  "https://www.city.toshima.lg.jp/584/machizukuri/sangyo/kigyo/019176.html": {
+   "src_hash": "5cfc8494c23fb47a",
+   "summary": {
+    "name": "開業支援事業補助金（豊島区・開業支援コース）",
+    "headline": "創業3か月〜5年の店の看板・チラシ・HP・パソコン代を2/3補助",
+    "who": "区内の中小企業者（個人事業主を含む）で創業後3か月以上5年未満の方。特定創業支援等事業の証明書の取得と、としまビジネスサポートセンターの補助金相談が必要",
+    "amount": "補助対象経費（税抜）の3分の2以内、上限20万円",
+    "uses": [
+     "店頭看板・チラシ・広告・ホームページなどのPR経費",
+     "パソコン・タブレットの購入費",
+     "専門家への相談料"
+    ],
+    "restaurant_examples": [
+     "店頭看板やメニューチラシの制作",
+     "お店のホームページやSNS広告",
+     "予約・会計用のタブレット購入"
+    ],
+    "cautions": [
+     "申請前の「補助金相談」の受付は令和8年11月27日で終了",
+     "交付申請は、相談を終えた方のみ令和9年1月22日まで"
+    ],
+    "status": "受付終了",
+    "deadline": "補助金相談は令和8年11月27日で終了（交付申請は相談済みの方のみ令和9年1月22日まで）",
+    "restaurant_fit": "高い",
+    "is_business_subsidy": true,
+    "purposes": [
+     "開業・事業承継",
+     "販路・観光・インバウンド",
+     "IT・キャッシュレス・DX"
+    ],
+    "model": "claude-session"
+   }
+  },
+  "https://www.city.toshima.lg.jp/584/machizukuri/sangyo/kigyo/019174.html": {
+   "src_hash": "51dfb5ecb17e09c3",
+   "summary": {
+    "name": "経営安定支援事業補助金（豊島区・経営安定コース）",
+    "headline": "PR・専門家相談・研修の費用を半額補助（上限15万円）",
+    "who": "区内で3か月以上事業を営む中小企業者（個人事業主を含む）",
+    "amount": "補助対象経費（税抜）の2分の1以内、上限15万円",
+    "uses": [
+     "店頭看板・チラシ・広告・ホームページなどのPR経費",
+     "専門家への相談料",
+     "研修・資格取得などの人材育成費"
+    ],
+    "restaurant_examples": [
+     "メニューチラシやSNS広告",
+     "調理師・衛生関係などの資格取得"
+    ],
+    "cautions": [
+     "令和8年度は11月11日に予算上限に達し受付終了",
+     "事前申請をした方は令和9年1月22日までに交付申請が必要"
+    ],
+    "status": "受付終了",
+    "deadline": "令和8年11月11日に受付終了",
+    "restaurant_fit": "高い",
+    "is_business_subsidy": true,
+    "purposes": [
+     "販路・観光・インバウンド",
+     "人材・採用・育成"
+    ],
+    "model": "claude-session"
+   }
+  },
+  "https://www.city.toshima.lg.jp/584/machizukuri/sangyo/kigyo/019175.html": {
+   "src_hash": "7d7d9e88bf5326d5",
+   "summary": {
+    "name": "コラボチャレンジ支援事業補助金（豊島区）",
+    "headline": "複数の事業者で新商品を共同開発する費用を半額補助（上限20万円）",
+    "who": "複数の事業者でつくる団体で、半数以上が区内中小企業者",
+    "amount": "補助対象経費（税抜）の2分の1以内、上限20万円",
+    "uses": [
+     "共同での商品・サービスの企画",
+     "試作・開発",
+     "広告・販売促進"
+    ],
+    "restaurant_examples": [
+     "近くのお店と組んだコラボ商品の開発"
+    ],
+    "cautions": [
+     "令和8年度は11月27日で受付終了（先着3件）",
+     "発注者と受注者の関係ではなく、全員で共同開発することが条件"
+    ],
+    "status": "受付終了",
+    "deadline": "令和8年11月27日で受付終了",
+    "restaurant_fit": "ふつう",
+    "is_business_subsidy": true,
+    "purposes": [
+     "販路・観光・インバウンド"
+    ],
+    "model": "claude-session"
+   }
+  },
+  "https://www.city.toshima.lg.jp/584/machizukuri/sangyo/kigyo/2504031539.html": {
+   "src_hash": "05913b6dc7112179",
+   "summary": {
+    "name": "展示会等出展支援事業補助金（豊島区）",
+    "headline": "展示会の出展料・ブース装飾費を半額補助（上限20万円）",
+    "who": "創業後3か月以上の区内中小企業者（個人事業主を含む）",
+    "amount": "補助対象経費（税抜）の2分の1以内、上限20万円",
+    "uses": [
+     "展示会の出展小間料",
+     "ブースの装飾・什器レンタル"
+    ],
+    "restaurant_examples": [
+     "食品展示会への出展"
+    ],
+    "cautions": [
+     "令和8年度は11月27日で受付終了",
+     "出展前に申請が必要"
+    ],
+    "status": "受付終了",
+    "deadline": "令和8年11月27日で受付終了",
+    "restaurant_fit": "低い",
+    "is_business_subsidy": true,
+    "purposes": [
+     "販路・観光・インバウンド"
+    ],
+    "model": "claude-session"
+   }
+  },
+  "https://www.city.toshima.lg.jp/584/machizukuri/sangyo/kigyo/documents/2604131700.html": {
+   "src_hash": "3ff5a2c9101e67f0",
+   "summary": {
+    "name": "DX推進補助金（豊島区）",
+    "headline": "業務を自動化するソフトや電子決済レジの導入費を半額補助（上限20万円）",
+    "who": "創業後3か月以上の区内中小企業者（個人事業主を含む）。としまビジネスサポートセンターの「DX相談」が必要",
+    "amount": "補助対象経費（税抜）の2分の1以内、上限20万円",
+    "uses": [
+     "生成AIや自動化機能のあるソフトの導入・利用料・初期設定",
+     "電子決済用レジ端末の導入"
+    ],
+    "restaurant_examples": [
+     "予約・顧客管理ソフトや勤怠管理ソフトの導入",
+     "キャッシュレス対応のレジ端末の導入"
+    ],
+    "cautions": [
+     "事前相談の前に導入計画書の提出が必要",
+     "タブレットなどのハード機器は電子決済用レジ端末以外は対象外",
+     "令和8年4月1日〜令和9年1月15日に導入・支払いを終えること",
+     "事前相談は令和8年12月25日まで（毎週金曜）"
+    ],
+    "status": "受付中",
+    "deadline": "交付申請は令和8年12月28日17時必着（事前相談は12月25日まで）",
+    "restaurant_fit": "高い",
+    "is_business_subsidy": true,
+    "purposes": [
+     "IT・キャッシュレス・DX"
+    ],
+    "model": "claude-session"
+   }
+  },
+  "https://www.city.toshima.lg.jp/584/machizukuri/sangyo/kigyo/2404021116.html": {
+   "src_hash": "62e7695c20b75e76",
+   "summary": {
+    "name": "空き店舗活性支援事業（豊島区）",
+    "headline": "商店会の空き店舗で開業すると改修費2/3（最大200万円）と家賃を補助",
+    "who": "区内商店会の空き店舗を使って開業する中小企業または個人事業主（池袋駅近辺などは対象外）",
+    "amount": "店舗整備費の3分の2（上限200万円）、家賃の2分の1（1年目月5万円・2年目月3万円まで、24か月）",
+    "uses": [
+     "店舗の改修費",
+     "店舗の家賃"
+    ],
+    "restaurant_examples": [
+     "商店街の空き店舗を改装して飲食店を開く",
+     "2号店の出店"
+    ],
+    "cautions": [
+     "令和8年度の申請は6月19日で終了",
+     "申請前に事業計画書などの事前相談が必要",
+     "区内での移転は対象外（他区からの移転・2号店は対象）"
+    ],
+    "status": "受付終了",
+    "deadline": "令和8年6月1日〜6月19日（終了）",
+    "restaurant_fit": "高い",
+    "is_business_subsidy": true,
+    "purposes": [
+     "開業・事業承継"
+    ],
+    "model": "claude-session"
+   }
+  },
+  "https://www.city.toshima.lg.jp/584/machizukuri/sangyo/kigyo/003919.html": {
+   "src_hash": "139de0be9547476e",
+   "summary": {
+    "name": "日本政策金融公庫の融資に対する利子補給（豊島区）",
+    "headline": "公庫の創業向け融資などの利子を年1.2％まで区が補給",
+    "who": "日本政策金融公庫から融資を受けた区内中小企業（対象の融資の種類に条件あり）",
+    "amount": "補給率1.2％まで（元本限度額1,000万円）",
+    "uses": [
+     "日本政策金融公庫の融資の利子"
+    ],
+    "restaurant_examples": [
+     "開業資金として借りた公庫融資の利子負担を軽くする"
+    ],
+    "cautions": [
+     "令和6年4月以降の国民生活事業は、税務申告を2期終えていない方向けの利率の場合に限る",
+     "必要書類はとしまビジネスサポートセンターのホームページで確認"
+    ],
+    "status": "通年・随時",
+    "deadline": "要確認",
+    "restaurant_fit": "ふつう",
+    "is_business_subsidy": true,
+    "purposes": [
+     "開業・事業承継",
+     "その他"
+    ],
+    "model": "claude-session"
+   }
+  },
+  "https://www.city.toshima.lg.jp/584/syuugyou/2503111548.html": {
+   "src_hash": "0af4843917224c54",
+   "summary": {
+    "name": "働く人と中小企業を支援している機関（豊島区）",
+    "headline": "人材確保や助成金の相談先の案内",
+    "who": "—",
+    "amount": "—",
+    "uses": [],
+    "restaurant_examples": [],
+    "cautions": [],
+    "status": "不明",
+    "deadline": "要確認",
+    "restaurant_fit": "低い",
+    "is_business_subsidy": false,
+    "purposes": [
+     "その他"
+    ],
     "model": "claude-session"
    }
   }

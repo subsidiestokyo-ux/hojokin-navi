@@ -351,6 +351,61 @@
      "その他"
     ]
    }
+  },
+  "https://www.city.shibuya.tokyo.jp/jigyosha/shoko-rodo-sodan/akitempo-kassei-pj/akitempo.html": {
+   "src_hash": "7bcbacc7e4d739cd",
+   "summary": {
+    "name": "店舗開業支援補助金～渋谷Local Street Project～",
+    "headline": "渋谷区で新しく店を開くと工事費・広告費の4/5を補助（上限250万円）",
+    "who": "区内で新たに店舗を開業する個人・事業者（未開業または開業10年未満）。対象業種あり、商店街エリアは商店街への加入とハチペイ導入が必須",
+    "amount": "補助対象経費の5分の4（上限250万円）",
+    "uses": [
+     "内装・外装・給排水・電気などの工事費",
+     "工事を伴う建物附属の設備",
+     "ウェブサイト・チラシなどの開業時の広告費"
+    ],
+    "restaurant_examples": [
+     "新しく開く飲食店の内装工事",
+     "固定式のカウンター席の設置",
+     "開店チラシやお店のホームページ制作"
+    ],
+    "cautions": [
+     "令和8年度の受付（第1回・第2回）はどちらも終了",
+     "交付決定日より前の契約・工事は対象外",
+     "既存店のリニューアルは対象外",
+     "申請時点で物件が決まっている必要がある"
+    ],
+    "status": "受付終了",
+    "deadline": "令和8年度は第1回（4月15日〜6月1日）・第2回（7月15日〜8月31日）とも終了",
+    "restaurant_fit": "高い",
+    "is_business_subsidy": true,
+    "purposes": [
+     "開業・事業承継"
+    ],
+    "model": "claude-session"
+   }
+  },
+  "https://www.city.shibuya.tokyo.jp/jigyosha/shoko-rodo-sodan/kankoshinko_jigyo/chiiki_kanko.html": {
+   "src_hash": "bc5a04f36ddb0c9d",
+   "summary": {
+    "name": "地域観光資源開発補助金（渋谷区）",
+    "headline": "観光イベント・おみやげ開発をする実行委員会などの団体向け補助",
+    "who": "5人以上の実行委員会・協議会などの団体",
+    "amount": "補助率5分の4（1団体あたり上限100万円）",
+    "uses": [],
+    "restaurant_examples": [],
+    "cautions": [
+     "個々の事業者ではなく団体が対象"
+    ],
+    "status": "受付終了",
+    "deadline": "令和8年8月3日〜8月31日（終了）",
+    "restaurant_fit": "低い",
+    "is_business_subsidy": false,
+    "purposes": [
+     "販路・観光・インバウンド"
+    ],
+    "model": "claude-session"
+   }
   }
  },
  "pages": {}

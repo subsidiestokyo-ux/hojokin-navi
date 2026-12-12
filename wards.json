@@ -146,6 +146,14 @@
       {
         "url": "https://www.city.shibuya.tokyo.jp/jigyosha/shoko-rodo-sodan/shoko-sodan/",
         "inline": false
+      },
+      {
+        "url": "https://www.city.shibuya.tokyo.jp/jigyosha/shoko-rodo-sodan/akitempo-kassei-pj/",
+        "inline": false
+      },
+      {
+        "url": "https://www.city.shibuya.tokyo.jp/jigyosha/shoko-rodo-sodan/kankoshinko_jigyo/",
+        "inline": false
       }
     ]
   },
@@ -174,8 +182,9 @@
     "name": "豊島区",
     "sources": [
       {
-        "url": "https://www.city.toshima.lg.jp/000/guide/jigyosha/sangyo.html",
-        "inline": false
+        "url": "https://www.city.toshima.lg.jp/584/machizukuri/sangyo/sangyoshinko/index.html",
+        "inline": false,
+        "pick": "空き店舗"
       }
     ]
   },
@@ -194,6 +203,24 @@
       {
         "url": "https://www.city.kita.lg.jp/business/business-support/1011317/1017610.html",
         "inline": true
+      },
+      {
+        "url": "https://www.city.kita.lg.jp/business/business-support/1011552/index.html",
+        "inline": false
+      },
+      {
+        "url": "https://www.city.kita.lg.jp/business/business-support/1011295/index.html",
+        "inline": false
+      },
+      {
+        "url": "https://www.city.kita.lg.jp/business/industry/1011327/1011339/index.html",
+        "inline": false,
+        "pick": "支援事業|登録支援"
+      },
+      {
+        "url": "https://www.city.kita.lg.jp/dev-environment/environment/1010099/index.html",
+        "inline": false,
+        "pick": "支援します"
       }
     ]
   },
@@ -227,6 +254,11 @@
     "sources": [
       {
         "url": "https://www.city.nerima.tokyo.jp/jigyoshamuke/jigyosha/shoko/index.html",
+        "inline": false,
+        "pick": "支援します|空き店舗"
+      },
+      {
+        "url": "https://www.city.nerima.tokyo.jp/jigyoshamuke/jigyosha/yushi/index.html",
         "inline": false
       }
     ]

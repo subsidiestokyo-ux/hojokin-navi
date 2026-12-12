@@ -1,26 +1,121 @@
 {
  "items": {
   "https://www.city.nerima.tokyo.jp/jigyoshamuke/jigyosha/shoko/bizichalle.html": {
-   "src_hash": "d4510908ace40feb",
+   "src_hash": "941d805197e41c19",
    "summary": {
-    "name": "練馬区 新規ビジネスチャレンジ補助金",
-    "headline": "商店街の空き店舗に出店する事業者を支援",
-    "who": "商店街の空き店舗に出店し、商店街の活性化に貢献する事業者",
+    "name": "新規ビジネスチャレンジ補助金（練馬区）",
+    "headline": "新商品・新サービスづくりの経費を補助＋計画づくりを伴走支援",
+    "who": "新市場への参入や新商品・新サービスの開発に取り組む区内の中小企業者等",
+    "amount": "募集要項で確認が必要",
+    "uses": [
+     "新市場への参入",
+     "新商品・新サービスの開発"
+    ],
     "restaurant_examples": [
-     "商店街の空き店舗を借りて飲食店を開業する"
+     "新しいテイクアウト・物販商品の開発",
+     "新業態・新サービスの立ち上げ"
     ],
     "cautions": [
-     "金額・受付期間は区のページで確認が必要"
+     "詳細は練馬ビジネスサポートセンター（ネリサポ）のホームページで確認する",
+     "区のページは2025年4月更新のため、今年度の募集状況は問い合わせて確認する"
     ],
     "status": "不明",
+    "deadline": "要確認",
+    "restaurant_fit": "ふつう",
+    "is_business_subsidy": true,
+    "purposes": [
+     "販路・観光・インバウンド",
+     "その他"
+    ],
+    "model": "claude-session"
+   }
+  },
+  "https://www.city.nerima.tokyo.jp/jigyoshamuke/jigyosha/shoko/jyouhouhasshin.html": {
+   "src_hash": "5423604f7f730810",
+   "summary": {
+    "name": "事業者の動画による情報発信支援（練馬区・日本大学芸術学部連携）",
+    "headline": "お店のPR動画を日大芸術学部の学生が制作、費用の3/4を補助",
+    "who": "練馬区内の事業者（詳しい要件は募集要項で確認）",
+    "amount": "日本大学芸術学部に支払う動画制作費の4分の3（上限75万円）",
+    "uses": [
+     "商品・サービスのプロモーション動画の制作"
+    ],
+    "restaurant_examples": [
+     "お店や看板メニューを紹介するPR動画づくり",
+     "SNSや店頭で流す動画の制作"
+    ],
+    "cautions": [
+     "申込前にネリサポ（練馬ビジネスサポートセンター）への相談がすすめられている（要予約）",
+     "採択後に企画書の作成が必要",
+     "募集要項（令和9年度分）を必ず確認する"
+    ],
+    "status": "受付中",
+    "deadline": "令和8年11月20日〜令和8年12月18日",
     "restaurant_fit": "高い",
+    "is_business_subsidy": true,
+    "purposes": [
+     "販路・観光・インバウンド"
+    ],
+    "model": "claude-session"
+   }
+  },
+  "https://www.city.nerima.tokyo.jp/jigyoshamuke/jigyosha/shoko/akitenpo.html": {
+   "src_hash": "d7900c899d5352dd",
+   "summary": {
+    "name": "商店街空き店舗出店支援（練馬区）",
+    "headline": "指定商店会の空き店舗に出店すると開店支援金100万円＋改修・家賃を補助",
+    "who": "募集している商店会（武蔵関駅前通り商店会・下石神井商店街振興組合）のエリアの空き店舗に出店し、商店会の活動に参加する事業者",
+    "amount": "開店経費支援金100万円、店舗改修補助金（上限100万円）、店舗賃借料補助金（月額上限5万円）",
+    "uses": [
+     "開店にかかる経費",
+     "店舗の改修費",
+     "店舗の家賃"
+    ],
+    "restaurant_examples": [
+     "商店街の空き店舗を改装して飲食店を開く",
+     "開店直後の家賃負担を軽くする"
+    ],
+    "cautions": [
+     "対象は募集中の2つの商店会のエリアの物件だけ",
+     "商店会の「商店会ビジョン」に合う事業者であることが求められる",
+     "申請前に必ず商工観光課商工係（03-5984-2675）へ連絡する",
+     "区の予算上限に達すると締切前でも終了する"
+    ],
+    "status": "受付中",
+    "deadline": "令和8年5月1日〜令和8年12月18日（予算上限に達し次第終了）",
+    "restaurant_fit": "高い",
+    "is_business_subsidy": true,
     "purposes": [
      "開業・事業承継"
     ],
-    "uses": [],
-    "deadline": "要確認",
-    "amount": "募集要項で確認が必要",
+    "model": "claude-session"
+   }
+  },
+  "https://www.city.nerima.tokyo.jp/jigyoshamuke/jigyosha/yushi/2403marukeiyuusi.html": {
+   "src_hash": "f896ecd6644204d1",
+   "summary": {
+    "name": "小規模事業者経営改善資金（マル経融資）利子補助（練馬区）",
+    "headline": "マル経融資の利子の40％を区が補助",
+    "who": "日本政策金融公庫のマル経融資を受けた区内の小規模事業者（法人は区内に本店登記、個人は区内に主たる営業所または住所）",
+    "amount": "支払った利子（年度ごと）の40％（新型コロナ対策マル経融資は50％）",
+    "uses": [
+     "マル経融資の利子"
+    ],
+    "restaurant_examples": [
+     "運転資金や設備資金として借りたマル経融資の利子負担を軽くする"
+    ],
+    "cautions": [
+     "融資実行日から2年後の年度末まで（3年度以内）が対象",
+     "マル経融資を使っていても対象外になる場合がある",
+     "区税・法人住民税の滞納がないこと"
+    ],
+    "status": "通年・随時",
+    "deadline": "マル経融資の利用者に申請書類が送付される",
+    "restaurant_fit": "ふつう",
     "is_business_subsidy": true,
+    "purposes": [
+     "その他"
+    ],
     "model": "claude-session"
    }
   }

@@ -19,6 +19,196 @@
     "is_business_subsidy": true,
     "model": "claude-session"
    }
+  },
+  "https://www.city.kita.lg.jp/business/business-support/1011552/1019180.html": {
+   "src_hash": "34ccecb3befe9a6f",
+   "summary": {
+    "name": "中小企業デジタル化等支援事業補助金（北区）",
+    "headline": "専門家の伴走支援を受けた企業のデジタル化費用を2/3補助（最大300万円）",
+    "who": "区内で1年以上営業する中小企業者等で、北区デジタル化等支援事業（令和7年度）の伴走支援を受け、専門家の提案書を取得している方",
+    "amount": "補助対象経費の3分の2、最大300万円（5万円未満は対象外）",
+    "uses": [
+     "業務ソフト・システムの導入",
+     "デジタル機器・ロボットの導入",
+     "クラウドサービスの利用"
+    ],
+    "restaurant_examples": [
+     "配膳ロボットや自動券売・注文システムの導入"
+    ],
+    "cautions": [
+     "申請期限は2026年5月8日で終了",
+     "パソコン・タブレットなど汎用機器は対象外",
+     "伴走支援を受けていないと申請できない"
+    ],
+    "status": "受付終了",
+    "deadline": "2026年5月8日17時（終了）",
+    "restaurant_fit": "ふつう",
+    "is_business_subsidy": true,
+    "purposes": [
+     "IT・キャッシュレス・DX",
+     "設備・機器"
+    ],
+    "model": "claude-session"
+   }
+  },
+  "https://www.city.kita.lg.jp/business/business-support/1011295/1011312.html": {
+   "src_hash": "b5270c1052349c84",
+   "summary": {
+    "name": "コミュニティビジネスチャレンジショップ支援事業補助金（北区）",
+    "headline": "空き店舗で地域課題を解決する事業を始めると家賃・改修費を2/3補助",
+    "who": "区内の空き店舗・空き家などで地域課題を解決するコミュニティビジネスを始める、開業5年未満またはこれから開業する方",
+    "amount": "家賃の3分の2（1年目月7万円・2年目月5万円まで、最大2年）、改修費等の3分の2（上限200万円）",
+    "uses": [
+     "店舗の家賃",
+     "店舗の改修費"
+    ],
+    "restaurant_examples": [
+     "子ども食堂を兼ねた食堂や、地域の集いの場になるカフェの開業"
+    ],
+    "cautions": [
+     "今回の申請締切は12月11日で終了",
+     "採択は1件",
+     "申請前にNPO法人コミュニティビジネスサポートセンターの相談が必要"
+    ],
+    "status": "受付終了",
+    "deadline": "相談11月30日・申請12月11日まで（終了）",
+    "restaurant_fit": "ふつう",
+    "is_business_subsidy": true,
+    "purposes": [
+     "開業・事業承継"
+    ],
+    "model": "claude-session"
+   }
+  },
+  "https://www.city.kita.lg.jp/business/industry/1011327/1011339/1011340.html": {
+   "src_hash": "0ee94993fd0224ac",
+   "summary": {
+    "name": "個店連携支援事業（北区）",
+    "headline": "2店以上でグループを作ってイベントやマップを作る費用を2/3補助",
+    "who": "2以上の中小小売業・サービス業者でつくる個店グループ（地域商業の発展を目的に活動していること）",
+    "amount": "補助率3分の2以内。上限は2〜4店で20万円、5〜9店で50万円、10店以上で100万円",
+    "uses": [
+     "イベントの開催",
+     "ホームページ・マップの作成"
+    ],
+    "restaurant_examples": [
+     "近所の飲食店同士でグルメイベントや食べ歩きマップを作る"
+    ],
+    "cautions": [
+     "予算の範囲内のため、事前に商工係へ問い合わせる",
+     "イベント開催前の書類提出が必要"
+    ],
+    "status": "不明",
+    "deadline": "要確認",
+    "restaurant_fit": "ふつう",
+    "is_business_subsidy": true,
+    "purposes": [
+     "販路・観光・インバウンド"
+    ],
+    "model": "claude-session"
+   }
+  },
+  "https://www.city.kita.lg.jp/business/industry/1011327/1011339/1011341.html": {
+   "src_hash": "6c176d4a5e892bd1",
+   "summary": {
+    "name": "商店街空き店舗活用支援事業（北区）",
+    "headline": "商店街の空き店舗で開業すると改修費2/3と家賃を最大2年補助",
+    "who": "初めて事業を行う個人・法人（開業5年未満を含む）で、区内商店街の空き店舗で開店し商店会に加盟する方",
+    "amount": "改修費等の3分の2（上限100万円、生鮮三品店は200万円）、家賃の2分の1（生鮮三品店は3分の2。1年目月7万円・2年目月5万円まで）",
+    "uses": [
+     "店舗の改修費",
+     "事業に必要な備品（単価10万円以上）",
+     "店舗の家賃"
+    ],
+    "restaurant_examples": [
+     "商店街の空き店舗を改装して飲食店を開く"
+    ],
+    "cautions": [
+     "令和8年度後期の申請は12月11日で終了",
+     "フランチャイズ加盟店や区内商店街間の移転は対象外",
+     "申請前に経営アドバイザーの相談が必要"
+    ],
+    "status": "受付終了",
+    "deadline": "令和8年度後期：相談11月30日・申請12月11日まで（終了）",
+    "restaurant_fit": "高い",
+    "is_business_subsidy": true,
+    "purposes": [
+     "開業・事業承継"
+    ],
+    "model": "claude-session"
+   }
+  },
+  "https://www.city.kita.lg.jp/business/industry/1011327/1011339/1011345.html": {
+   "src_hash": "e07c25602203fa65",
+   "summary": {
+    "name": "Googleマイビジネスへの登録支援（北区）",
+    "headline": "Googleマップへのお店の登録マニュアルを公開",
+    "who": "—",
+    "amount": "—",
+    "uses": [],
+    "restaurant_examples": [],
+    "cautions": [],
+    "status": "不明",
+    "deadline": "要確認",
+    "restaurant_fit": "低い",
+    "is_business_subsidy": false,
+    "purposes": [
+     "その他"
+    ],
+    "model": "claude-session"
+   }
+  },
+  "https://www.city.kita.lg.jp/dev-environment/environment/1010099/1010102.html": {
+   "src_hash": "d0e1b05711f9e62a",
+   "summary": {
+    "name": "再生可能エネルギー及び省エネルギー機器等導入助成（北区・令和8年度）",
+    "headline": "業務用エアコンやLED照明の入れ替え費用の20％を助成（中小企業者等）",
+    "who": "区内に事業所があり、自ら使う目的で機器を設置する中小企業者等",
+    "amount": "中小企業者等用：エアコン・LED照明は助成対象経費の20％（上限100万円）、EMS認証取得事業所は30％（上限150万円）",
+    "uses": [
+     "エアコンの入れ替え",
+     "LED照明への交換",
+     "太陽光発電の設置"
+    ],
+    "restaurant_examples": [
+     "店内の業務用エアコンを省エネ型に入れ替える",
+     "照明をLEDに替える"
+    ],
+    "cautions": [
+     "令和8年度は9月25日に予算額に達し受付終了",
+     "工事の着工前（原則7開庁日以上前）に申請が必要",
+     "LED照明の助成は令和8年度で終了"
+    ],
+    "status": "受付終了",
+    "deadline": "令和8年9月25日に受付終了",
+    "restaurant_fit": "高い",
+    "is_business_subsidy": true,
+    "purposes": [
+     "省エネ・脱炭素",
+     "設備・機器"
+    ],
+    "model": "claude-session"
+   }
+  },
+  "https://www.city.kita.lg.jp/dev-environment/environment/1010099/1010106.html": {
+   "src_hash": "e056337cd9a62fdf",
+   "summary": {
+    "name": "首都圏再エネ共同購入プロジェクト（北区）",
+    "headline": "再エネ電力への切り替えを無料でサポート（補助金ではない）",
+    "who": "—",
+    "amount": "—",
+    "uses": [],
+    "restaurant_examples": [],
+    "cautions": [],
+    "status": "不明",
+    "deadline": "要確認",
+    "restaurant_fit": "低い",
+    "is_business_subsidy": false,
+    "purposes": [
+     "省エネ・脱炭素"
+    ],
+    "model": "claude-session"
+   }
   }
  },
  "pages": {

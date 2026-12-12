@@ -81,11 +81,13 @@ def to_text(s):
     return "\n".join(ln for ln in lines if ln)
 
 
-def pick_links(page_html, base):
+def pick_links(page_html, base, extra=None):
+    """extra: wards.json の "pick"（その区だけ追加で拾う言葉。例：「支援します」）"""
+    extra_re = re.compile(extra) if extra else None
     out = []
     for m in re.finditer(r'(?is)<a[^>]+href="([^"#]+)"[^>]*>(.*?)</a>', page_html):
         text = re.sub(r"\s+", " ", to_text(m.group(2))).strip()
-        if not text or len(text) > 80 or not PICK.search(text) or SKIP.search(text):
+        if not text or len(text) > 80 or SKIP.search(text) or not (PICK.search(text) or (extra_re and extra_re.search(text))):
             continue
         url = urllib.parse.urljoin(base, m.group(1))
         # 区以外のサイト（国・都・公社など）へのリンクは、区独自の制度ではないので除く
@@ -112,7 +114,7 @@ def collect_ward(ward, old):
         if not page:
             continue
         picked = 0
-        for ln in pick_links(main_html(page), src):
+        for ln in pick_links(main_html(page), src, s.get("pick")):
             if ln["url"] not in seen and ln["url"] not in src_urls:
                 seen.add(ln["url"])
                 links.append(ln)
