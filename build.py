@@ -30,6 +30,14 @@ GSC_VERIFY = os.environ.get("GOOGLE_SITE_VERIFICATION", "").strip()
 # Googleアナリティクス（GA4）の測定ID（G-から始まる）。GitHubの Variables の GA_MEASUREMENT_ID で設定する
 GA_ID = os.environ.get("GA_MEASUREMENT_ID", "").strip()
 JST = timezone(timedelta(hours=9))
+# お問い合わせ用の Googleフォームの URL（空のあいだは「準備中」と表示）
+CONTACT_FORM_URL = ""
+# 運営者情報などのページ（本文は info/<slug>.html に手で書く）
+INFO_PAGES = [
+    ("about", "運営者情報", "わかりやすい補助金ナビの運営者と、補助金情報の集め方・まとめ方について。"),
+    ("privacy", "プライバシーポリシー・免責事項", "わかりやすい補助金ナビのプライバシーポリシー（アクセス解析・広告・お問い合わせの情報の取り扱い）と免責事項。"),
+    ("contact", "お問い合わせ", "わかりやすい補助金ナビへのお問い合わせ（ご意見・情報のまちがいのご指摘・広告掲載のご相談）。"),
+]
 
 PURPOSE_SLUGS = {
     "設備・機器": "setsubi",
@@ -162,6 +170,7 @@ def page(title, body, desc, depth=0, canonical="", crumbs=None):
   <p>情報の出典：<a href="https://www.jgrants-portal.go.jp/" rel="noopener">jGrants（デジタル庁）</a>。要約はAIで作成しています。
   申請できるかどうか・最新の条件は、必ず公式の募集要項で確認してください。当サイトは情報提供のみを行い、申請の代行は行いません。</p>
   {'<p>当サイトはアクセス状況を把握するため Googleアナリティクス（Cookieを使用）を利用しています。個人を特定する情報は集めていません。</p>' if GA_ID else ''}
+  <p class="footer-links"><a href="{up}info/about.html">運営者情報</a>／<a href="{up}info/privacy.html">プライバシーポリシー・免責事項</a>／<a href="{up}info/contact.html">お問い合わせ</a></p>
   <p>© {datetime.now(JST).year} {escape(SITE_NAME)}</p>
 </footer>
 <a class="line-sticky" href="{LINE_URL}" target="_blank" rel="noopener" data-line="sticky">
@@ -442,6 +451,24 @@ def article_page(a):
                 crumbs=[(a["h1"], f"/a/{a['slug']}.html")])
 
 
+def info_page(slug, name, desc):
+    """運営者情報・プライバシーポリシー・お問い合わせ（site/info/）"""
+    body_html = (ROOT / "info" / f"{slug}.html").read_text(encoding="utf-8")
+    if CONTACT_FORM_URL:
+        button = (f'<p><a class="button" href="{escape(CONTACT_FORM_URL)}" target="_blank" rel="noopener">'
+                  'お問い合わせフォームを開く</a></p>')
+    else:
+        button = '<p class="note">お問い合わせフォームは準備中です。</p>'
+    body_html = body_html.replace("{CONTACT_BUTTON}", button)
+    body = f"""<nav class="crumb"><a href="../index.html">一覧</a> › {escape(name)}</nav>
+<article class="detail article">
+  <h1>{escape(name)}</h1>
+  {body_html}
+</article>"""
+    return page(f"{name}｜{SITE_NAME}", body, desc, depth=1, canonical=f"/info/{slug}.html",
+                crumbs=[(name, f"/info/{slug}.html")])
+
+
 def main():
     src = json.loads((DATA / "subsidies.json").read_text(encoding="utf-8"))
     today = datetime.now(JST).date()
@@ -458,6 +485,9 @@ def main():
     (SITE / "k").mkdir()
     (SITE / "a").mkdir()
     articles = load_articles()
+    (SITE / "info").mkdir(parents=True, exist_ok=True)
+    for slug, name, desc in INFO_PAGES:
+        (SITE / "info" / f"{slug}.html").write_text(info_page(slug, name, desc), encoding="utf-8")
     for a in articles:
         (SITE / "a" / f"{a['slug']}.html").write_text(article_page(a), encoding="utf-8")
     art_nav = ""
@@ -535,7 +565,8 @@ document.querySelectorAll('.filter').forEach(b => b.addEventListener('click', ()
                [f"/p/{s}.html" for s in PURPOSE_SLUGS.values()] + \
                [f"/w/{w['slug']}.html" for w in wards] + \
                [f"/k/{x['page']}.html" for w in wards for x in w["programs"] if x.get("page")] + \
-               [f"/s/{r['id']}.html" for r in items]
+               [f"/s/{r['id']}.html" for r in items] + \
+               [f"/info/{slug}.html" for slug, _, _ in INFO_PAGES]
         xml = "".join(f"<url><loc>{escape(SITE_URL + u)}</loc></url>" for u in urls)
         (SITE / "sitemap.xml").write_text(
             f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{xml}</urlset>',
