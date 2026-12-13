@@ -31,7 +31,7 @@ GSC_VERIFY = os.environ.get("GOOGLE_SITE_VERIFICATION", "").strip()
 GA_ID = os.environ.get("GA_MEASUREMENT_ID", "").strip()
 JST = timezone(timedelta(hours=9))
 # お問い合わせ用の Googleフォームの URL（空のあいだは「準備中」と表示）
-CONTACT_FORM_URL = ""
+CONTACT_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeExyeq25TMIGOKENc1XDZ0eOXqMV6EQyEkLT9HA15m7Brq_Q/viewform"
 # 運営者情報などのページ（本文は info/<slug>.html に手で書く）
 INFO_PAGES = [
     ("about", "運営者情報", "わかりやすい補助金ナビの運営者と、補助金情報の集め方・まとめ方について。"),
