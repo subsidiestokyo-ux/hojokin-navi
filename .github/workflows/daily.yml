@@ -48,6 +48,13 @@ jobs:
           GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
           GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
 
+      # 中身が変わったページを Bing など（ChatGPT の検索も Bing を使う）に知らせる
+      - name: 検索エンジンに更新を知らせる
+        run: python indexnow.py
+        continue-on-error: true
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+
       - name: 集めたデータを保存（次回の差分判定に使う）
         run: |
           git config user.name "github-actions[bot]"
