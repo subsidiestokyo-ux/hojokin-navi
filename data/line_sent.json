@@ -11,7 +11,9 @@
   "jg:a0WJ200000CDNiaMAH",
   "jg:a0WJ200000CDOrTMAX",
   "jg:a0WJ200000CDUvzMAH",
+  "jg:a0WJ200000CDVkeMAH",
   "jg:a0WJ200000CDVxKMAX",
+  "jg:a0WJ200000CDX4vMAH",
   "jg:a0WJ200000CDXEmMAP",
   "jg:a0WJ200000CDXkTMAX",
   "jg:a0WJ200000CDY2OMAX",
@@ -38,6 +40,8 @@
   "jg:a0WfQ000003rcVFUAY",
   "jg:a0WfQ0000041nyrUAA",
   "jg:a0WfQ0000041oIDUAY",
+  "jg:a0WfQ000004gVI2UAM",
+  "jg:a0WfQ000004gVI3UAM",
   "w:adachi:ISO認証取得助成金",
   "w:adachi:中小企業人材育成・資格取得研修費補助金（足立区）",
   "w:adachi:区内中小企業人材定着サポート助成金",
@@ -136,6 +140,11 @@
    "date": "2026-12-21",
    "new": 4,
    "deadline": 0
+  },
+  {
+   "date": "2026-12-28",
+   "new": 4,
+   "deadline": 1
   }
  ]
 }
